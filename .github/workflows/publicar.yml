@@ -21,11 +21,13 @@ jobs:
       - name: Usar o programa no Windows
         shell: bash
         timeout-minutes: 20
+        env: { SO: 'janela' }
         run: node teste/testar.mjs "pacote/NikosAgeUp-$V.zip"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: fotos, path: fotos, if-no-files-found: ignore }
       - name: Publicar
+        if: ${{ success() && !contains(github.event.head_commit.message, 'ensaio') }}
         shell: bash
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
