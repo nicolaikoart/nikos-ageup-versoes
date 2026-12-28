@@ -18,14 +18,21 @@ jobs:
           V=$(node -p "require('./pacote/versao.json').versao"); echo "V=$V" >> "$GITHUB_ENV"
           [ "$(sha256sum "pacote/NikosAgeUp-$V.zip" | cut -d' ' -f1)" = "$(node -p "require('./pacote/versao.json').sha256")" ]
           npm i --no-save playwright-core@1
+      - name: Deixar o teste clicar no programa
+        shell: pwsh
+        run: |
+          foreach ($k in 'HKLM:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments','HKCU:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments') { New-Item $k -Force | Out-Null; New-ItemProperty $k -Name 'NikosAgeUp.exe' -Value '--remote-debugging-port=9333' -Force | Out-Null }
       - name: Usar o programa no Windows
         shell: bash
         timeout-minutes: 20
-        env: { SO: 'janela' }
+        env: { SO: '' }
         run: node teste/testar.mjs "pacote/NikosAgeUp-$V.zip"
-      - uses: actions/upload-artifact@v4
+      - name: Guardar as fotos do teste
         if: always()
-        with: { name: fotos, path: fotos, if-no-files-found: ignore }
+        shell: bash
+        run: |
+          [ -d fotos ] || exit 0; cp -r fotos "$RUNNER_TEMP/f"; git checkout -q --orphan fotos; git rm -rfq --cached .; cp -r "$RUNNER_TEMP/f" ./f; git add -f f
+          git -c user.name=teste -c user.email=noreply@github.com commit -qm "Fotos do teste"; git push -qf origin fotos; git checkout -qf "$GITHUB_SHA"
       - name: Publicar
         if: ${{ success() && !contains(github.event.head_commit.message, 'ensaio') }}
         shell: bash
