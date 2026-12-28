@@ -1,0 +1,33 @@
+name: Testar e publicar
+on:
+  push:
+    branches: [pacote]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Conferir o arquivo
+        shell: bash
+        run: |
+          V=$(node -p "require('./pacote/versao.json').versao"); echo "V=$V" >> "$GITHUB_ENV"
+          [ "$(sha256sum "pacote/NikosAgeUp-$V.zip" | cut -d' ' -f1)" = "$(node -p "require('./pacote/versao.json').sha256")" ]
+          npm i --no-save playwright-core@1
+      - name: Usar o programa no Windows
+        shell: bash
+        timeout-minutes: 20
+        run: node teste/testar.mjs "pacote/NikosAgeUp-$V.zip"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: fotos, path: fotos, if-no-files-found: ignore }
+      - name: Publicar
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          node -e "const v=require('./pacote/versao.json');require('fs').writeFileSync('notas.md',v.notas.map((x)=>'- **'+x.n+'** ('+x.t+'): '+x.x).join('\n'))"
+          gh release create "v$V" "pacote/NikosAgeUp-$V.zip" pacote/versao.json --target main --title "Niko's Age Up $V" --notes-file notas.md --latest
