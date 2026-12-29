@@ -1,0 +1,177 @@
+{
+ "versao": "0.9.5",
+ "sha256": "c850a614e3640de86d6f2757bcb174b9cb354dcd248c06ca411d36f849f46253",
+ "tamanho": 9301560,
+ "notas": [
+  {
+   "t": "Correção",
+   "n": "Ícones que faltavam no mapa",
+   "x": "Nem todo javali, gold, stone, Sacred Site e Trade Post era reconhecido na foto do minimapa. Os mapas já guardados são corrigidos sozinhos."
+  },
+  {
+   "t": "Correção",
+   "n": "Relíquias falsas",
+   "x": "Caminhos perto do Trade Post podiam aparecer como relíquia."
+  },
+  {
+   "t": "Melhoria",
+   "n": "Ícone do javali",
+   "x": "Desenho novo, com presas e orelhas, para reconhecer de longe."
+  },
+  {
+   "t": "Melhoria",
+   "n": "Regras da Microsoft",
+   "x": "O aviso na engrenagem agora tem o link."
+  },
+  {
+   "t": "Correção",
+   "n": "Lutas avaliadas pela parte do exército",
+   "x": "O programa comparava só a quantidade de unidades e podia chamar de cara uma luta boa. Agora conta quanto do exército cada lado perdeu."
+  },
+  {
+   "t": "Novidade",
+   "n": "Peso de cada luta",
+   "x": "No Mapa, cada luta mostra a parte do exército que cada um perdeu e se a troca foi boa, parelha ou ruim."
+  },
+  {
+   "t": "Novidade",
+   "n": "Como ele joga",
+   "x": "Em Preparar, busque o nome do rival para ver civilizações, vitórias por duração, resultado contra a sua civilização e no mapa."
+  },
+  {
+   "t": "Melhoria",
+   "n": "Onde você troca melhor",
+   "x": "Também usa a parte do exército perdida em cada lugar."
+  },
+  {
+   "t": "Novidade",
+   "n": "Suas anotações",
+   "x": "Na Última partida, escreva dicas para repetir, evitar ou tomar cuidado, e escolha se valem para a matchup, o mapa ou os dois."
+  },
+  {
+   "t": "Novidade",
+   "n": "Dicas na hora de preparar",
+   "x": "Em Preparar, marque o mapa e o rival para ler as suas dicas daquela matchup e daquele mapa."
+  },
+  {
+   "t": "Novidade",
+   "n": "Guardar um erro com um clique",
+   "x": "O lápis em cada item de O que melhorar transforma o item em anotação."
+  },
+  {
+   "t": "Correção",
+   "n": "Matchup espelhada",
+   "x": "Vantagem de 0,0 aparecia em vermelho, como se fosse ruim. Agora mostra igual para os dois."
+  },
+  {
+   "t": "Novidade",
+   "n": "Atalhos em grid",
+   "x": "Em Treino, o menu do villager aparece igual ao do jogo, com cada construção na sua tecla. Vale para as 25 civilizações."
+  },
+  {
+   "t": "Novidade",
+   "n": "Treinar de memória",
+   "x": "Esconde os ícones do grid e mostra só o que você errou."
+  },
+  {
+   "t": "Correção",
+   "n": "Atalhos de exemplo errados",
+   "x": "As teclas que o treino mostrava não eram as do jogo. Agora são as do grid padrão. Seu ritmo começa do zero."
+  },
+  {
+   "t": "Correção",
+   "n": "Números que empurravam a tela",
+   "x": "No Mapa, o relógio e os números têm lugar fixo. Nada anda quando o valor muda."
+  },
+  {
+   "t": "Melhoria",
+   "n": "Quase sem rolagem",
+   "x": "As telas cabem inteiras no monitor. No Mapa, os detalhes da luta e onde você troca melhor viraram abas à esquerda."
+  },
+  {
+   "t": "Melhoria",
+   "n": "Mapa maior",
+   "x": "O mapa usa toda a altura do quadro."
+  },
+  {
+   "t": "Melhoria",
+   "n": "Builds em colunas",
+   "x": "A build inteira aparece de uma vez, sem descer a tela."
+  },
+  {
+   "t": "Novidade",
+   "n": "Partida curta também aparece",
+   "x": "Sem jogadas para analisar, mas com o rival, o rank e o MMR dele. Vale para qualquer partida recente sem análise."
+  },
+  {
+   "t": "Correção",
+   "n": "Rank atrasado",
+   "x": "Depois da partida, o programa confere de novo até o AoE4 World mostrar o seu rank novo."
+  },
+  {
+   "t": "Correção",
+   "n": "Fotos a salvo",
+   "x": "As fotos da partida continuam se o programa fechar ou se atualizar no meio dela, e até se a partida acabar com ele fechado."
+  },
+  {
+   "t": "Correção",
+   "n": "Tela sem pulos",
+   "x": "A barra de rolagem tem lugar reservado, e os avisos aparecem por cima, sem empurrar a tela."
+  },
+  {
+   "t": "Melhoria",
+   "n": "Aviso de partida sem foto",
+   "x": "O botão Terreno aparece sempre. Sem foto, fica apagado e o mapa diz o motivo."
+  },
+  {
+   "t": "Novidade",
+   "n": "Mapa no estilo do modo observador",
+   "x": "Tudo numa tela só: recursos, exército, upgrades, era, TC idle, aldeões mortos, valor do exército, lutas e linha do tempo."
+  },
+  {
+   "t": "Novidade",
+   "n": "Todas as telas redesenhadas",
+   "x": "Menu lateral com ícones, topo em uma linha e tudo à vista, com menos texto e mais imagem."
+  },
+  {
+   "t": "Novidade",
+   "n": "Ícones no mapa",
+   "x": "Cervos, javali, berries, gold, stone, relíquias, Sacred Sites e Trade Posts da foto viram ícones do programa."
+  },
+  {
+   "t": "Novidade",
+   "n": "Ataques aos aldeões",
+   "x": "Quando um lado perde muitos aldeões sem uma luta grande, isso também entra na lista de lutas."
+  },
+  {
+   "t": "Novidade",
+   "n": "Construções na linha do tempo",
+   "x": "As suas em cima e as do rival embaixo, no minuto em que ficaram prontas."
+  },
+  {
+   "t": "Novidade",
+   "n": "Matchups de uma vez",
+   "x": "A University mostra o win rate contra todas as civilizações, em cores."
+  },
+  {
+   "t": "Melhoria",
+   "n": "Ajustes na engrenagem",
+   "x": "Atualizações, foto do minimapa, espaço usado e créditos saíram do rodapé."
+  },
+  {
+   "t": "Novidade",
+   "n": "Fog",
+   "x": "Um botão no mapa cobre ou mostra o que você não explorou. Vale para as fotos novas."
+  },
+  {
+   "t": "Novidade",
+   "n": "Andar pelo mapa",
+   "x": "Arraste o minimapa pequeno ou o próprio mapa. A roda do mouse e os botões + e − mudam o zoom."
+  },
+  {
+   "t": "Correção",
+   "n": "Foto do minimapa mais limpa",
+   "x": "Sem os riscos da câmera e sem as tropas, com o terreno inteiro."
+  }
+ ]
+}
